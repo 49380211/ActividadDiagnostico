@@ -1,11 +1,92 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import MainLayout from "../layouts/MainLayout.astro";
+import AnimalCard from "../components/AnimalCard.astro";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const animals = [
+{ name:"León", type:"mamifero", image:"/lion.jpg"},
+{ name:"Águila", type:"ave", image:"/eagle.jpg"},
+{ name:"Tiburón", type:"pez", image:"/shark.jpg"},
+{ name:"Elefante", type:"mamifero", image:"/elefant.jpg"},
+{ name:"Pingüino", type:"ave", image:"/penguin.jpg"},
+{ name:"Bufalo de Agua Salvaje", type:"mamifero", image:"/bufaloagua.jpg"},
+{ name:"Caballo de Przewalski", type:"mamifero", image:"/przewalski.jpg"},
+{ name:"Caiman de Anteojos", type:"reptil", image:"/caiman.jpg"},
+{ name:"Ibice", type:"mamifero", image:"/ibicebien.jpg"},
+{ name:"Condor Andino", type:"ave", image:"/condor.jpg"}
+];
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<MainLayout title="Catálogo de animales">
+
+<section class="controls">
+
+<input id="search" type="text" placeholder="Buscar animal...">
+
+<select id="filter">
+
+<option value="all">Todos</option>
+<option value="mamifero">Mamíferos</option>
+<option value="ave">Aves</option>
+<option value="pez">Peces</option>
+<option value="reptil">Reptiles</option>
+
+</select>
+
+</section>
+
+
+<section class="grid" id="animalGrid">
+
+{animals.map(animal => (
+
+<AnimalCard {...animal} />
+
+))}
+
+</section>
+
+
+<script>
+
+const search = document.getElementById("search")
+const filter = document.getElementById("filter")
+const cards = document.querySelectorAll(".animal-card")
+
+function update(){
+
+const text = search.value.toLowerCase()
+const type = filter.value
+
+cards.forEach(card => {
+
+const name = card.dataset.name
+const cardType = card.dataset.type
+
+const matchSearch = name.includes(text)
+const matchFilter = type === "all" || cardType === type
+
+if(matchSearch && matchFilter){
+
+card.style.display = "block"
+card.classList.add("show")
+
+}else{
+
+card.classList.remove("show")
+
+setTimeout(()=>{
+card.style.display="none"
+},200)
+
+}
+
+})
+
+}
+
+search.addEventListener("input", update)
+filter.addEventListener("change", update)
+
+</script>
+
+</MainLayout>

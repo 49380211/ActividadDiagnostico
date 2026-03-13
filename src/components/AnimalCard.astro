@@ -1,0 +1,10 @@
+---
+const { name, type, image } = Astro.props;
+---
+
+<div class="animal-card" data-type={type} data-name={name.toLowerCase()}>
+<img src={image} alt={name}>
+
+<h3>{name}</h3>
+<p>{type}</p>
+</div>

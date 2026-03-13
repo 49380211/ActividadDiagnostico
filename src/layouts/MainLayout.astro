@@ -1,0 +1,33 @@
+---
+import "../styles/global.css";
+const { title } = Astro.props;
+---
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<title>{title}</title>
+</head>
+
+<body>
+
+<header>
+<h1>Catálogo de Animales</h1>
+
+<nav>
+<a href="/">Inicio</a>
+<a href="/welcome">Sobre el proyecto</a>
+</nav>
+</header>
+
+<main>
+<slot />
+</main>
+
+<footer>
+<p>Proyecto Astro - Catálogo de animales</p>
+</footer>
+
+</body>
+</html>
