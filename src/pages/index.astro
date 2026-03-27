@@ -87,6 +87,11 @@ card.style.display="none"
 search.addEventListener("input", update)
 filter.addEventListener("change", update)
 
+window.addEventListener("DOMContentLoaded", () => {
+  cards.forEach(card => {
+    card.classList.add("show")
+  })
+})
 </script>
 
 </MainLayout>
